@@ -1,3 +1,29 @@
+# ── Output folders (auto-generated) ──
+logs/
+output_md/
+output_features/
+
+# ── Failed files ──
+failed/hard_fails/
+failed/soft_fails/
+
+# ── Status tracker ──
+pipeline_status.csv
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+
+# ── Secrets / config overrides ──
+config.local.yaml
+
+# ── OS ──
+.DS_Store
+Thumbs.db
 
 
 # Keep folder structure but ignore contents
