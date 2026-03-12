@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────
+# ITA RAG Pipeline — Configuration
+# ─────────────────────────────────────────────
+
+pipeline:
+  single_file: null          # path to a single file, e.g. "data/ruling.pdf"
+  bulk_folder: "rulings"     # path to folder for bulk mode, e.g. "data/rulings/"
+  # NOTE: set only one of the above. if both are set, single_file takes priority.
+  dry_run: false             # if true: process everything but skip indexing
+
+paths:
+  save_features: true
+  features_folder: "output_features"
+  save_chunks: true
+  chunks_folder: "output_chunks"
+  failed_folder: "failed"
+  logs_folder: "logs"
+  save_markdown: true
+  markdown_folder: "output_md"
+
+converters:
+  pdf: "pymupdf"             # options: pymupdf | tika
+  docx: "mammoth"            # options: mammoth | tika
+  default: "tika"            # for pptx, xlsx, and all other formats
+
+llm:
+  host: "10.83.171.57"
+  port: 8081
+  model: "gpt-oss-120b"
+  auth_email: "YOUR_EMAIL"
+  auth_password: "YOUR_PASSWORD"
+  stream: false              # keep false for feature extraction - we need full response
+
+elasticsearch:
+  endpoint: "YOUR_ES_ENDPOINT"
+  api_key: "YOUR_ES_API_KEY"
+  index_name: "tax_rulings"
+
+embedding:
+  model: "intfloat/multilingual-e5-large"
+
+feature_extraction:
+  strategy: "single"         # options: single | split
+
+chunking:
+  facts_per_chunk: 5
+  facts_overlap: 2
+  conditions_per_chunk: 3
+  conditions_overlap: 1
+
+logging:
+  level: "INFO"              # options: DEBUG | INFO | WARNING | ERROR

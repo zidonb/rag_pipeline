@@ -1,0 +1,13 @@
+
+
+# Keep folder structure but ignore contents
+failed/*
+failed/hard_fails/*
+failed/soft_fails/*
+failed/pipeline_fails/*
+
+# But keep the .gitkeep files
+!failed/.gitkeep
+!failed/hard_fails/.gitkeep
+!failed/soft_fails/.gitkeep
+!failed/pipeline_fails/.gitkeep
